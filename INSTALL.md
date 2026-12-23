@@ -114,15 +114,35 @@ Scriber also needs **Accessibility** to type into other apps:
 
 You can see the status of all three permissions in Scriber's settings.
 
-### Set up the AI (optional)
+### Add your API key (optional, for AI polishing)
 
-Right-click the mic icon → **Settings**, then enter:
+The AI step needs three values from an OpenAI-compatible service: a URL, a key, and a model name. Ask Abhishek if you don't have them. Without them, Scriber still works. It types your words exactly as it heard them, with no AI polishing.
 
-- **API base URL** and **API key** for an OpenAI-compatible service
-- **Model** name
-- Turn on **Auto-correct grammar with AI**
+1. **Right-click** the mic icon in the menu bar and choose **Settings**. (You can also click the mic icon and then the **gear icon** in the popup.)
+2. Find the **API Gateway** section and fill in:
 
-Ask Abhishek for these values if you don't have them. Without them, Scriber still works. It types your words exactly as it heard them, with no AI polishing.
+   | Field | What to enter | Example |
+   |-------|---------------|---------|
+   | **API Base URL** | The address of your AI service. It usually ends in `/v1`. | `https://your-gateway.com/v1` |
+   | **API Key** | Your secret key. Click the **eye icon** next to the field to show or hide what you typed. | `sk-...` |
+   | **Model** | The model name your service uses. | `gpt-4` |
+
+3. Make sure **Auto-correct grammar with AI** is switched **on**.
+4. Click **Test Connection**. You should see **Connected** in green. If you see **Failed**, read the message next to it. It usually means the URL or key has a typo or an extra space.
+
+Settings save automatically. There's no Save button. Close the window when you're done.
+
+Your key is stored on your Mac only, and it's sent only to the API Base URL you entered. Don't share screenshots of the Settings window with the key visible.
+
+### Optional settings
+
+In the same Settings window:
+
+- **Slack:** paste a Slack **Webhook URL** if you want to post messages to a Slack channel.
+- **Language:** choose your default language, or leave **Auto-detect language** on.
+- **Export:** saves your transcripts to `~/Documents/Scriber/`.
+- **General:** **Launch at login** starts Scriber when you turn on your Mac. **Sound feedback** plays a sound when you start and stop.
+- **AI Identity & Instructions:** add **Custom Instructions** that go into every AI request, such as "Keep responses under 2 sentences".
 
 ---
 
